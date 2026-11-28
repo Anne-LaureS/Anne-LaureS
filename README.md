@@ -1,3 +1,15 @@
+<div align="center">
+
+# 🛡️ Anne-LaureS 🌺
+
+### ⚡ Cybersecurity & Cloud Computing
+
+<img src="banner.svg" alt="GRC · IAM Governance · Cloud Security · SecOps" />
+
+---
+
+</div>
+
 ## 🧬 Operator Profile
 
 ```yaml
