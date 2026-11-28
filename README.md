@@ -1,5 +1,3 @@
-<div align="center">
-
 ## 🧬 Operator Profile
 
 ```yaml
@@ -169,8 +167,22 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 
 <div align="center">
 
+[![TryHackMe Top 1%](https://img.shields.io/badge/TryHackMe-Top_1%25_🏆-red?style=for-the-badge&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/Ann3LAu43)
+
+| Rank | Rooms Completed | Badges Earned |
+| :---: | :---: | :---: |
+| 🥇 **Top 1%** (#19758) | **226** | **42** |
+
+</div>
+
 ---
 
 ## 📡 Connect & Contact
 
 <div align="center">
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/annelaures/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Anne-LaureS)
+[![TryHackMe](https://img.shields.io/badge/TryHackMe-222222?style=for-the-badge&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/Ann3LAu43)
+
+</div>
