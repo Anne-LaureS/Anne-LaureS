@@ -1,21 +1,11 @@
 <div align="center">
 
-# 🛡️ Anne-LaureS 🌺
-
-### ⚡ Cybersecurity & Cloud Computing
-
-<img src="banner.svg" alt="GRC · IAM Governance · Cloud Security · SecOps" />
-
----
-
-</div>
-
 ## 🧬 Operator Profile
 
 ```yaml
 Operator : "Anne-LaureS"
 Status: "En formation — Expertise Cybersécurité & Cloud Computing, 5ème année"
-Experience: "5 ans en Cybersécurité, dont 2 ans dédiés à l'IAM"
+Experience: "5 ans en Cybersécurité, dont 3 ans dédiés à l'IAM"
 Career_Path:
 - Cheffe de projet Sécurité & Conformité
 - Assistante RSSI
@@ -35,6 +25,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 ## 🛠️ Featured Security Projects
 
 ### 🧭 [IAM-Governance-Roadmap](https://github.com/Anne-LaureS/IAM-Governance-Roadmap)
+
 > Le volet pilotage du programme IAM ci-dessous : roadmap en phases (Visibilité → Gouvernance →
 > Automatisation → Authentification → Pilotage continu), RACI, comité de pilotage, KPIs
 > calculés automatiquement à partir des sorties réelles des scripts et affichés dans un
@@ -44,6 +35,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > `IAM Governance` `Program Management` `RACI` `KPIs` `Dashboard` `Mermaid`
 
 ### 🔑 [Okta-SSO-Debug-Lab](https://github.com/Anne-LaureS/Okta-SSO-Debug-Lab)
+
 > Procédure de debug SSO de bout en bout contre un tenant Okta réel : une app OIDC
 > (`client_credentials`, JWT/JWKS, `private_key_jwt`) et une app SAML 2.0 (assertions,
 > bindings, signature XML), avec une collection Bruno qui automatise chaque étape de
@@ -53,6 +45,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > `Okta` `OIDC` `SAML 2.0` `JWT/JWKS` `Bruno CLI` `GitHub Actions`
 
 ### 🗝️ [AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab)
+
 > Counterpart "legacy" d'Okta-SSO-Debug-Lab : debug de l'authentification par bind LDAP direct
 > contre Active Directory, toujours répandue en entreprise à côté du SSO fédéré. Traduit les
 > codes d'erreur AD étendus (`data 52e`, `533`, `701`, `775`...) en diagnostic humain, avec un
@@ -62,6 +55,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > `PowerShell` `Active Directory` `LDAP` `Legacy Auth`
 
 ### 🔁 [IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification)
+
 > Boîte à outils de gouvernance des accès IAM inspirée des campagnes de recertification type
 > SailPoint : détection de violations de séparation des tâches (SoD), repérage des rôles
 > "alibi" quasi-inutilisés, détection des comptes dormants, génération et traitement de
@@ -73,6 +67,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > `PowerShell` `IAM Governance` `SoD` `Dormant Accounts` `Access Recertification` `midPoint`
 
 ### 🔄 [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle)
+
 > Automatisation Joiner/Mover/Leaver sur Active Directory : création de compte avec accès de
 > base par département, mise à jour lors d'un changement de poste, désactivation complète à la
 > sortie — y compris la gestion du matériel perdu/retrouvé/non rendu. Ferme le cycle de vie que
@@ -83,6 +78,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > `PowerShell` `Active Directory` `Okta` `IAM Lifecycle` `Provisioning`
 
 ### ⏱️🔒 [IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM)
+
 > Deux volets PAM (Privileged Access Management) sur Active Directory : accès **juste-à-temps**
 > (appartenance à un groupe à privilège, durée et justification obligatoires, révocation
 > automatique à l'expiration) et **coffre-fort de secrets** (stockage chiffré AES-256, retrait
@@ -92,6 +88,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > `PowerShell` `Active Directory` `PAM` `Just-In-Time Access` `Secrets Vault`
 
 ### 🔍 [LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)
+
 > Script PowerShell d'audit d'accès applicatifs via LDAP : authentification + sélection des
 > applications par popups, recherche récursive application → rôles → membres, export CSV
 > (nom, description, nombre et identité des membres par rôle), plus un inventaire des comptes
@@ -100,6 +97,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > `PowerShell` `LDAP` `IAM` `Access Audit` `LDAPS`
 
 ### 🔐 [Kubernetes-Kind-HA-Lab](https://github.com/Anne-LaureS/Kubernetes-Kind-HA-Lab)
+
 > Cluster Kubernetes HA reproductible (KinD, 1 control-plane + 2 workers) avec SSO Okta devant les
 > services exposés : application OIDC dédiée (Authorization Code + PKCE, affectation par
 > utilisateur, Federation Broker Mode désactivé), oauth2-proxy et ingress-nginx, session de 3 h,
@@ -110,6 +108,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Ingress NGINX` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `Observability`
 
 ### 🪪 [Pipeline-DevSecOps](https://github.com/Anne-LaureS/Pipeline-DevSecOps)
+
 > Fédération OIDC GitHub ↔ AWS sans secret permanent : deux rôles IAM aux trust policies distinctes
 > (`sub` immuable en `StringEquals`, moindre privilège EC2), 4 règles EC2 qui refusent l'inconnu et
 > 14 règles Rego sur trust policies et permissions, 93 tests. Faute de compte AWS, la décision d'AWS
@@ -120,6 +119,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > `OIDC Federation` `IAM Trust Policy` `Least Privilege` `Policy as Code` `OpenBao` `Conftest/OPA` `Terraform`
 
 ### 🎯 [SOC-Lab-Vulnerability-Assessment](https://github.com/Anne-LaureS/SOC-Lab-Vulnerability-Assessment)
+
 > Rapport de test d'intrusion complet (méthodologie PTES + OWASP) contre un lab Metasploitable3 :
 > 11 vulnérabilités critiques (EternalBlue, BlueKeep, GhostCat, injection SQL, XSS...), chaîne
 > d'exploitation de bout en bout jusqu'à l'accès SYSTEM/root, remédiations vérifiées.
@@ -131,11 +131,13 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 ## 💻 Tech Stack & Arsenal
 
 #### ⚡ Languages
+
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)
 
 #### ☁️ Cloud & Infrastructure
+
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white)
 ![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=for-the-badge&logo=terraform&logoColor=white)
@@ -143,18 +145,20 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=for-the-badge&logo=ansible&logoColor=white)
 ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![GitHub Actions](<https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white>)
 
 #### 🔐 IAM & Security
-![Active Directory](https://img.shields.io/badge/Active%20Directory-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+
+![Active Directory](<https://img.shields.io/badge/Active%20Directory-0078D4?style=for-the-badge&logo=windows&logoColor=white>)
 ![Okta](https://img.shields.io/badge/Okta-007DC1?style=for-the-badge&logo=okta&logoColor=white)
-![LDAP](https://img.shields.io/badge/LDAP-IAM%20Audit-0d1117?style=for-the-badge)
+![LDAP](<https://img.shields.io/badge/LDAP-IAM%20Audit-0d1117?style=for-the-badge>)
 ![OIDC](https://img.shields.io/badge/OIDC-Federation-0d1117?style=for-the-badge)
-![OPA](https://img.shields.io/badge/OPA%20%2F%20Rego-Policy%20as%20Code-7D9199?style=for-the-badge&logo=openpolicyagent&logoColor=white)
-![LDAPS](https://img.shields.io/badge/LDAPS-Encrypted%20Bind-0d1117?style=for-the-badge)
+![OPA](<https://img.shields.io/badge/OPA%20%2F%20Rego-Policy%20as%20Code-7D9199?style=for-the-badge&logo=openpolicyagent&logoColor=white>)
+![LDAPS](<https://img.shields.io/badge/LDAPS-Encrypted%20Bind-0d1117?style=for-the-badge>)
 
 #### 🎯 Offensive Security
-![Kali Linux](https://img.shields.io/badge/Kali%20Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
+
+![Kali Linux](<https://img.shields.io/badge/Kali%20Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white>)
 ![Metasploit](https://img.shields.io/badge/Metasploit-2596CD?style=for-the-badge&logo=metasploit&logoColor=white)
 ![Nmap](https://img.shields.io/badge/Nmap-0d1117?style=for-the-badge)
 ![PTES](https://img.shields.io/badge/PTES-0d1117?style=for-the-badge)
@@ -165,22 +169,8 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 
 <div align="center">
 
-[![TryHackMe Top 1%](https://img.shields.io/badge/TryHackMe-Top_1%25_🏆-red?style=for-the-badge&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/Ann3LAu43)
-
-| Rank | Rooms Completed | Badges Earned |
-| :---: | :---: | :---: |
-| 🥇 **Top 1%** (#19758) | **226** | **42** |
-
-</div>
-
 ---
 
 ## 📡 Connect & Contact
 
 <div align="center">
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/annelaures/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Anne-LaureS)
-[![TryHackMe](https://img.shields.io/badge/TryHackMe-222222?style=for-the-badge&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/Ann3LAu43)
-
-</div>
