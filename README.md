@@ -101,7 +101,9 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > Apache Guacamole : connexion par Okta avec MFA, session RDP accordée juste à temps avec le mot
 > de passe injecté depuis le coffre, enregistrée, puis mot de passe changé ; un contrôle vérifie
 > qu'aucune connexion au contrôleur de domaine ne contourne le bastion, et le SIEM Wazuh lève une
-> alerte de niveau 12 dans les secondes qui suivent toute session RDP ouverte hors bastion.
+> alerte de niveau 12 dans les secondes qui suivent toute session RDP ouverte hors bastion. Le JIT
+> s'exécute avec son propre compte de service au moindre privilège : tout ajout à un groupe à privilège
+> fait par un autre compte déclenche l'alerte « privilège accordé hors JIT ».
 >
 > `PowerShell` `Active Directory` `PAM` `Just-In-Time Access` `Secrets Vault` `Apache Guacamole` `Session Recording` `Wazuh`
 
