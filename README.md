@@ -22,7 +22,7 @@ Career_Path:
 - Administratrice SecOps — spécialité macOS
 - Attachée Sécurité Informatique — spécialiste IAM (poste actuel)
 Focus_Areas:
-- IAM : gouvernance des accès (recertification, SoD, JML, IGA midPoint, identités non humaines) · PAM (JIT, vault, bastion) · Fédération & SSO (Okta, OIDC, SAML, MFA, AD)
+- IAM : gouvernance des accès (recertification, SoD, JML, IGA midPoint, identités non humaines) · PAM (JIT, vault, bastion) · Fédération & SSO (Okta, OIDC, SAML, MFA, AD) · Détection (Wazuh : annuaire et journal Okta)
 - Cloud Security (AWS · Azure)
 - Compliance & Security Project Management
 - SecOps
@@ -58,6 +58,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > n'utilisent plus de jeton d'API super administrateur : une application de service OAuth 2.0
 > (`private_key_jwt`) limitée à 4 autorisations en lecture, clé privée chiffrée au coffre du PAM,
 > jeton d'une heure. Lecture des utilisateurs et écriture refusées (403), vérifié ; tests Pester en CI.
+> Le journal système Okta alimente le SIEM Wazuh, par une seconde application de service dédiée.
 >
 > `Okta` `OIDC` `OAuth 2.0` `SAML 2.0` `MFA` `JWT/JWKS` `Least Privilege` `Bruno CLI` `GitHub Actions` `Non-Human Identities`
 
@@ -78,12 +79,14 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > "alibi" quasi-inutilisés, détection des comptes dormants, campagnes de recertification
 > priorisées par score de risque, micro-certification des mobilités, relances par courrier,
 > preuves d'audit horodatées et vérification des révocations dans l'annuaire. Les propriétaires
-> et la criticité des applications viennent d'une CMDB de lab (interface web et API). Comparée à
+> et la criticité viennent d'une CMDB de lab (interface web et API) : les 21 applications métier et les
+> 5 outils d'administration des accès (midPoint, bastion, coffre et JIT, Okta, Wazuh), qui héritent de la
+> criticité la plus haute de ce qu'ils administrent et fixent ainsi le MFA exigé par Okta. Comparée à
 > un outil IGA, midPoint, sur le même annuaire : campagne de certification native, révocations
 > appliquées dans l'AD, connexion par Okta. Revue des identités non humaines : comptes de
 > service et de test, secrets du coffre, jetons d'API et applications de service Okta, contrôlés
 > (propriétaire nominatif, âge du secret, coffre, usage, droits du jeton) et recertifiés par leur
-> propriétaire : 2 conformes sur 11 avant remédiation, 5 après. Ferme la boucle sur les données produites par `LDAP-App-Role-Audit`.
+> propriétaire : 2 conformes sur 11 avant remédiation, 6 sur 12 après. Ferme la boucle sur les données produites par `LDAP-App-Role-Audit`.
 >
 > `PowerShell` `IAM Governance` `SoD` `Access Recertification` `Non-Human Identities` `midPoint` `CMDB` `Docker`
 
@@ -132,9 +135,12 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > master + worker, indexer, TLS générés) et Elasticsearch/Metricbeat pour la santé du cluster.
 > Wazuh surveille le contrôleur de domaine du lab IAM par un agent Windows : des règles de
 > détection maison, testées automatiquement (Kerberos et NTLM), signalent tout accès RDP qui
-> contourne le bastion d'administration (MITRE T1021.001).
+> contourne le bastion d'administration (MITRE T1021.001) ou privilège accordé hors JIT. Wazuh lit aussi
+> le journal système Okta, par une application de service OAuth 2.0 dédiée (`okta.logs.read` seulement,
+> clé en Secret Kubernetes) : 12 règles (jeton d'API créé, rôle d'administration accordé, MFA retiré,
+> secret client affiché, jeton de rafraîchissement réutilisé, force brute…), validées sur le journal réel.
 >
-> `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Ingress NGINX` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `Detection Engineering` `Observability`
+> `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Ingress NGINX` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `Okta System Log` `Detection Engineering` `Observability`
 
 ### 🪪 [Pipeline-DevSecOps](https://github.com/Anne-LaureS/Pipeline-DevSecOps)
 
