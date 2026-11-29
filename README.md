@@ -15,14 +15,14 @@
 ```yaml
 Operator : "Anne-LaureS"
 Status: "En formation — Expertise Cybersécurité & Cloud Computing, 5ème année"
-Experience: "5 ans en Cybersécurité, dont 3 ans dédiés à l'IAM"
+Experience: "5 ans en Cybersécurité, dont 2 ans dédiés à l'IAM"
 Career_Path:
 - Cheffe de projet Sécurité & Conformité
 - Assistante RSSI
 - Administratrice SecOps — spécialité macOS
 - Attachée Sécurité Informatique — spécialiste IAM (poste actuel)
 Focus_Areas:
-- IAM : gouvernance des accès (recertification, SoD, JML) · PAM (JIT, vault) · Fédération & SSO (Okta, OIDC, SAML, AD)
+- IAM : gouvernance des accès (recertification, SoD, JML, IGA midPoint) · PAM (JIT, vault, bastion) · Fédération & SSO (Okta, OIDC, SAML, MFA, AD)
 - Cloud Security (AWS · Azure)
 - Compliance & Security Project Management
 - SecOps
@@ -37,10 +37,11 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 ### 🧭 [IAM-Governance-Roadmap](https://github.com/Anne-LaureS/IAM-Governance-Roadmap)
 
 > Le volet pilotage du programme IAM ci-dessous : roadmap en phases (Visibilité → Gouvernance →
-> Automatisation → Authentification → Pilotage continu), RACI, comité de pilotage, KPIs
+> Automatisation → PAM → Authentification → Pilotage continu), RACI, comité de pilotage, KPIs
 > calculés automatiquement à partir des sorties réelles des scripts et affichés dans un
-> [dashboard Access Risk en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/) —
-> chaque phase reliée au repo technique qui la livre concrètement.
+> [dashboard Access Risk en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/) :
+> SoD, campagne de recertification, comptes à privilèges, sessions du bastion, MFA par criticité
+> des applications. Chaque phase est reliée au repo technique qui la livre concrètement.
 >
 > `IAM Governance` `Program Management` `RACI` `KPIs` `Dashboard` `Mermaid`
 
@@ -50,9 +51,11 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > (`client_credentials`, JWT/JWKS, `private_key_jwt`) et une app SAML 2.0 (assertions,
 > bindings, signature XML), avec une collection Bruno qui automatise chaque étape de
 > vérification. Le flow OIDC est rejoué automatiquement en CI (GitHub Actions) — le badge
-> reflète un test qui échoue réellement si le flow casse, pas juste une affirmation.
+> reflète un test qui échoue réellement si le flow casse, pas juste une affirmation. MFA exigé
+> selon la criticité des applications, vérifié par script contre les politiques Okta ; Okta est
+> aussi la porte d'entrée de midPoint (OIDC) et du bastion d'administration (SAML).
 >
-> `Okta` `OIDC` `SAML 2.0` `JWT/JWKS` `Bruno CLI` `GitHub Actions`
+> `Okta` `OIDC` `SAML 2.0` `MFA` `JWT/JWKS` `Bruno CLI` `GitHub Actions`
 
 ### 🗝️ [AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab)
 
@@ -68,13 +71,15 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 
 > Boîte à outils de gouvernance des accès IAM inspirée des campagnes de recertification type
 > SailPoint : détection de violations de séparation des tâches (SoD), repérage des rôles
-> "alibi" quasi-inutilisés, détection des comptes dormants, génération et traitement de
-> campagnes de recertification. Comparée à un outil IGA (midPoint) sur le même annuaire de test :
-> à périmètre égal, il retrouve les mêmes orphelins, leavers, appartenances et violations SoD ;
-> les deux approches diffèrent par la méthode. Ferme la boucle sur les données produites par
+> "alibi" quasi-inutilisés, détection des comptes dormants, campagnes de recertification
+> priorisées par score de risque, micro-certification des mobilités, relances par courrier,
+> preuves d'audit horodatées et vérification des révocations dans l'annuaire. Les propriétaires
+> et la criticité des applications viennent d'une CMDB de lab (interface web et API). Comparée à
+> un outil IGA, midPoint, sur le même annuaire : campagne de certification native, révocations
+> appliquées dans l'AD, connexion par Okta. Ferme la boucle sur les données produites par
 > `LDAP-App-Role-Audit`.
 >
-> `PowerShell` `IAM Governance` `SoD` `Dormant Accounts` `Access Recertification` `midPoint`
+> `PowerShell` `IAM Governance` `SoD` `Access Recertification` `midPoint` `CMDB` `Docker`
 
 ### 🔄 [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle)
 
@@ -89,13 +94,15 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 
 ### ⏱️🔒 [IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM)
 
-> Deux volets PAM (Privileged Access Management) sur Active Directory : accès **juste-à-temps**
+> Trois volets PAM (Privileged Access Management) sur Active Directory : accès **juste-à-temps**
 > (appartenance à un groupe à privilège, durée et justification obligatoires, révocation
-> automatique à l'expiration) et **coffre-fort de secrets** (stockage chiffré AES-256, retrait
-> tracé, rotation qui change réellement le mot de passe côté AD) — faute de mécanisme PAM natif
-> AD accessible sans forêt bastion séparée.
+> automatique à l'expiration), **coffre-fort de secrets** (stockage chiffré AES-256, retrait
+> tracé, rotation qui change réellement le mot de passe côté AD) et **bastion d'administration**
+> Apache Guacamole : connexion par Okta avec MFA, session RDP accordée juste à temps avec le mot
+> de passe injecté depuis le coffre, enregistrée, puis mot de passe changé ; un contrôle vérifie
+> qu'aucune connexion au contrôleur de domaine ne contourne le bastion.
 >
-> `PowerShell` `Active Directory` `PAM` `Just-In-Time Access` `Secrets Vault`
+> `PowerShell` `Active Directory` `PAM` `Just-In-Time Access` `Secrets Vault` `Apache Guacamole` `Session Recording`
 
 ### 🔍 [LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)
 
@@ -161,6 +168,9 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 
 ![Active Directory](<https://img.shields.io/badge/Active%20Directory-0078D4?style=for-the-badge&logo=windows&logoColor=white>)
 ![Okta](https://img.shields.io/badge/Okta-007DC1?style=for-the-badge&logo=okta&logoColor=white)
+![midPoint](https://img.shields.io/badge/midPoint-IGA-1E6FA8?style=for-the-badge)
+![Apache Guacamole](https://img.shields.io/badge/Apache%20Guacamole-Bastion%20PAM-578B34?style=for-the-badge)
+![SAML](https://img.shields.io/badge/SAML%202.0-MFA-0d1117?style=for-the-badge)
 ![LDAP](<https://img.shields.io/badge/LDAP-IAM%20Audit-0d1117?style=for-the-badge>)
 ![OIDC](https://img.shields.io/badge/OIDC-Federation-0d1117?style=for-the-badge)
 ![OPA](<https://img.shields.io/badge/OPA%20%2F%20Rego-Policy%20as%20Code-7D9199?style=for-the-badge&logo=openpolicyagent&logoColor=white>)
