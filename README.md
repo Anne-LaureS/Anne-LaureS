@@ -100,9 +100,10 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > tracé, rotation qui change réellement le mot de passe côté AD) et **bastion d'administration**
 > Apache Guacamole : connexion par Okta avec MFA, session RDP accordée juste à temps avec le mot
 > de passe injecté depuis le coffre, enregistrée, puis mot de passe changé ; un contrôle vérifie
-> qu'aucune connexion au contrôleur de domaine ne contourne le bastion.
+> qu'aucune connexion au contrôleur de domaine ne contourne le bastion, et le SIEM Wazuh lève une
+> alerte de niveau 12 dans les secondes qui suivent toute session RDP ouverte hors bastion.
 >
-> `PowerShell` `Active Directory` `PAM` `Just-In-Time Access` `Secrets Vault` `Apache Guacamole` `Session Recording`
+> `PowerShell` `Active Directory` `PAM` `Just-In-Time Access` `Secrets Vault` `Apache Guacamole` `Session Recording` `Wazuh`
 
 ### 🔍 [LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)
 
@@ -121,8 +122,11 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > secret client en Secret Kubernetes. Autour : observabilité complète (Prometheus/Grafana/
 > Alertmanager via Helm, dashboards et alertes provisionnés par API et CI), SIEM Wazuh (managers
 > master + worker, indexer, TLS générés) et Elasticsearch/Metricbeat pour la santé du cluster.
+> Wazuh surveille le contrôleur de domaine du lab IAM par un agent Windows : des règles de
+> détection maison, testées automatiquement (Kerberos et NTLM), signalent tout accès RDP qui
+> contourne le bastion d'administration (MITRE T1021.001).
 >
-> `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Ingress NGINX` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `Observability`
+> `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Ingress NGINX` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `Detection Engineering` `Observability`
 
 ### 🪪 [Pipeline-DevSecOps](https://github.com/Anne-LaureS/Pipeline-DevSecOps)
 
@@ -171,6 +175,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 ![midPoint](https://img.shields.io/badge/midPoint-IGA-1E6FA8?style=for-the-badge)
 ![Apache Guacamole](https://img.shields.io/badge/Apache%20Guacamole-Bastion%20PAM-578B34?style=for-the-badge)
 ![SAML](https://img.shields.io/badge/SAML%202.0-MFA-0d1117?style=for-the-badge)
+![Wazuh](https://img.shields.io/badge/Wazuh-SIEM-3585F9?style=for-the-badge)
 ![LDAP](<https://img.shields.io/badge/LDAP-IAM%20Audit-0d1117?style=for-the-badge>)
 ![OIDC](https://img.shields.io/badge/OIDC-Federation-0d1117?style=for-the-badge)
 ![OPA](<https://img.shields.io/badge/OPA%20%2F%20Rego-Policy%20as%20Code-7D9199?style=for-the-badge&logo=openpolicyagent&logoColor=white>)
