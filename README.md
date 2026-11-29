@@ -54,9 +54,12 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > reflète un test qui échoue réellement si le flow casse, pas juste une affirmation. MFA exigé
 > selon la criticité des applications, vérifié par script contre les politiques Okta ; Okta est
 > aussi la porte d'entrée de midPoint (OIDC) et du bastion d'administration (SAML). Ses jetons d'API et
-> applications de service sont inventoriés pour la revue des identités non humaines.
+> applications de service sont inventoriés pour la revue des identités non humaines. Les scripts
+> n'utilisent plus de jeton d'API super administrateur : une application de service OAuth 2.0
+> (`private_key_jwt`) limitée à 4 autorisations en lecture, clé privée chiffrée au coffre du PAM,
+> jeton d'une heure. Lecture des utilisateurs et écriture refusées (403), vérifié ; tests Pester en CI.
 >
-> `Okta` `OIDC` `SAML 2.0` `MFA` `JWT/JWKS` `Bruno CLI` `GitHub Actions` `Non-Human Identities`
+> `Okta` `OIDC` `OAuth 2.0` `SAML 2.0` `MFA` `JWT/JWKS` `Least Privilege` `Bruno CLI` `GitHub Actions` `Non-Human Identities`
 
 ### 🗝️ [AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab)
 
@@ -80,7 +83,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > appliquées dans l'AD, connexion par Okta. Revue des identités non humaines : comptes de
 > service et de test, secrets du coffre, jetons d'API et applications de service Okta, contrôlés
 > (propriétaire nominatif, âge du secret, coffre, usage, droits du jeton) et recertifiés par leur
-> propriétaire. Ferme la boucle sur les données produites par `LDAP-App-Role-Audit`.
+> propriétaire : 2 conformes sur 11 avant remédiation, 5 après. Ferme la boucle sur les données produites par `LDAP-App-Role-Audit`.
 >
 > `PowerShell` `IAM Governance` `SoD` `Access Recertification` `Non-Human Identities` `midPoint` `CMDB` `Docker`
 
