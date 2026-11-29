@@ -22,7 +22,7 @@ Career_Path:
 - Administratrice SecOps — spécialité macOS
 - Attachée Sécurité Informatique — spécialiste IAM (poste actuel)
 Focus_Areas:
-- IAM : gouvernance des accès (recertification, SoD, JML, IGA midPoint) · PAM (JIT, vault, bastion) · Fédération & SSO (Okta, OIDC, SAML, MFA, AD)
+- IAM : gouvernance des accès (recertification, SoD, JML, IGA midPoint, identités non humaines) · PAM (JIT, vault, bastion) · Fédération & SSO (Okta, OIDC, SAML, MFA, AD)
 - Cloud Security (AWS · Azure)
 - Compliance & Security Project Management
 - SecOps
@@ -41,7 +41,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > calculés automatiquement à partir des sorties réelles des scripts et affichés dans un
 > [dashboard Access Risk en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/) :
 > SoD, campagne de recertification, comptes à privilèges, sessions du bastion, MFA par criticité
-> des applications. Chaque phase est reliée au repo technique qui la livre concrètement.
+> des applications, identités non humaines. Chaque phase est reliée au repo technique qui la livre concrètement.
 >
 > `IAM Governance` `Program Management` `RACI` `KPIs` `Dashboard` `Mermaid`
 
@@ -53,9 +53,10 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > vérification. Le flow OIDC est rejoué automatiquement en CI (GitHub Actions) — le badge
 > reflète un test qui échoue réellement si le flow casse, pas juste une affirmation. MFA exigé
 > selon la criticité des applications, vérifié par script contre les politiques Okta ; Okta est
-> aussi la porte d'entrée de midPoint (OIDC) et du bastion d'administration (SAML).
+> aussi la porte d'entrée de midPoint (OIDC) et du bastion d'administration (SAML). Ses jetons d'API et
+> applications de service sont inventoriés pour la revue des identités non humaines.
 >
-> `Okta` `OIDC` `SAML 2.0` `MFA` `JWT/JWKS` `Bruno CLI` `GitHub Actions`
+> `Okta` `OIDC` `SAML 2.0` `MFA` `JWT/JWKS` `Bruno CLI` `GitHub Actions` `Non-Human Identities`
 
 ### 🗝️ [AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab)
 
@@ -76,10 +77,12 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > preuves d'audit horodatées et vérification des révocations dans l'annuaire. Les propriétaires
 > et la criticité des applications viennent d'une CMDB de lab (interface web et API). Comparée à
 > un outil IGA, midPoint, sur le même annuaire : campagne de certification native, révocations
-> appliquées dans l'AD, connexion par Okta. Ferme la boucle sur les données produites par
-> `LDAP-App-Role-Audit`.
+> appliquées dans l'AD, connexion par Okta. Revue des identités non humaines : comptes de
+> service et de test, secrets du coffre, jetons d'API et applications de service Okta, contrôlés
+> (propriétaire nominatif, âge du secret, coffre, usage, droits du jeton) et recertifiés par leur
+> propriétaire. Ferme la boucle sur les données produites par `LDAP-App-Role-Audit`.
 >
-> `PowerShell` `IAM Governance` `SoD` `Access Recertification` `midPoint` `CMDB` `Docker`
+> `PowerShell` `IAM Governance` `SoD` `Access Recertification` `Non-Human Identities` `midPoint` `CMDB` `Docker`
 
 ### 🔄 [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle)
 
