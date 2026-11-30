@@ -36,111 +36,65 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 
 ### 🧭 [IAM-Governance-Roadmap](https://github.com/Anne-LaureS/IAM-Governance-Roadmap)
 
-> Le volet pilotage du programme IAM ci-dessous : roadmap en phases (Visibilité → Gouvernance →
-> Automatisation → PAM → Authentification → Pilotage continu), RACI, comité de pilotage, KPIs
-> calculés automatiquement à partir des sorties réelles des scripts et affichés dans un
-> [dashboard Access Risk en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/) :
-> SoD, campagne de recertification, comptes à privilèges, sessions du bastion, MFA par criticité
-> des applications, identités non humaines. Chaque phase est reliée au repo technique qui la livre concrètement.
+> Pilotage du programme IAM : roadmap en phases, RACI, comité de pilotage, et un
+> [dashboard Access Risk en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/) dont chaque KPI est
+> recalculé depuis les sorties réelles des autres repos (SoD, recertification, privilèges, MFA, identités non humaines).
 >
 > `IAM Governance` `Program Management` `RACI` `KPIs` `Dashboard` `Mermaid`
 
 ### 🔑 [Okta-SSO-Debug-Lab](https://github.com/Anne-LaureS/Okta-SSO-Debug-Lab)
 
-> Procédure de debug SSO de bout en bout contre un tenant Okta réel : une app OIDC
-> (`client_credentials`, JWT/JWKS, `private_key_jwt`) et une app SAML 2.0 (assertions,
-> bindings, signature XML), avec une collection Bruno qui automatise chaque étape de
-> vérification. Le flow OIDC est rejoué automatiquement en CI (GitHub Actions) — le badge
-> reflète un test qui échoue réellement si le flow casse, pas juste une affirmation. MFA exigé
-> selon la criticité des applications, vérifié par script contre les politiques Okta ; Okta est
-> aussi la porte d'entrée de midPoint (OIDC) et du bastion d'administration (SAML). Ses jetons d'API et
-> applications de service sont inventoriés pour la revue des identités non humaines. Les scripts
-> n'utilisent plus de jeton d'API super administrateur : une application de service OAuth 2.0
-> (`private_key_jwt`) limitée à 4 autorisations en lecture, clé privée chiffrée au coffre du PAM,
-> jeton d'une heure. Lecture des utilisateurs et écriture refusées (403), vérifié ; tests Pester en CI.
-> Le journal système Okta alimente le SIEM Wazuh, par une seconde application de service dédiée.
+> Debug SSO OIDC et SAML de bout en bout contre un tenant Okta réel (collection Bruno, flow `private_key_jwt`
+> rejoué en CI) et MFA exigé selon la criticité des applications. Plus aucun jeton d'API super administrateur :
+> une application de service OAuth 2.0 par usage, aux droits minimaux, clé privée au coffre du PAM.
 >
 > `Okta` `OIDC` `OAuth 2.0` `SAML 2.0` `MFA` `JWT/JWKS` `Least Privilege` `Bruno CLI` `GitHub Actions` `Non-Human Identities`
 
 ### 🗝️ [AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab)
 
-> Counterpart "legacy" d'Okta-SSO-Debug-Lab : debug de l'authentification par bind LDAP direct
-> contre Active Directory, toujours répandue en entreprise à côté du SSO fédéré. Traduit les
-> codes d'erreur AD étendus (`data 52e`, `533`, `701`, `775`...) en diagnostic humain, avec un
-> runbook de 8 scénarios de panne (compte désactivé/expiré/verrouillé, bind anonyme, LDAPS non
-> configuré...) reproductibles à la demande et testés pour de vrai contre un AD réel.
+> Pendant « legacy » d'Okta-SSO-Debug-Lab : traduit les codes d'erreur AD du bind LDAP (`52e`, `533`, `701`,
+> `775`…) en diagnostic lisible, avec un runbook de 8 pannes reproduites sur un AD réel. Tests Pester en CI.
 >
-> `PowerShell` `Active Directory` `LDAP` `Legacy Auth`
+> `PowerShell` `Active Directory` `LDAP` `Legacy Auth` `Pester`
 
 ### 🔁 [IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification)
 
-> Boîte à outils de gouvernance des accès IAM inspirée des campagnes de recertification type
-> SailPoint : détection de violations de séparation des tâches (SoD), repérage des rôles
-> "alibi" quasi-inutilisés, détection des comptes dormants, campagnes de recertification
-> priorisées par score de risque, micro-certification des mobilités, relances par courrier,
-> preuves d'audit horodatées et vérification des révocations dans l'annuaire. Les propriétaires
-> et la criticité viennent d'une CMDB de lab (interface web et API) : les 21 applications métier et les
-> 5 outils d'administration des accès (midPoint, bastion, coffre et JIT, Okta, Wazuh), qui héritent de la
-> criticité la plus haute de ce qu'ils administrent et fixent ainsi le MFA exigé par Okta. Comparée à
-> un outil IGA, midPoint, sur le même annuaire : campagne de certification native, révocations
-> appliquées dans l'AD, connexion par Okta. Revue des identités non humaines : comptes de
-> service et de test, secrets du coffre, jetons d'API et applications de service Okta, contrôlés
-> (propriétaire nominatif, âge du secret, coffre, usage, droits du jeton) et recertifiés par leur
-> propriétaire : 2 conformes sur 11 avant remédiation, 6 sur 12 après. Ferme la boucle sur les données produites par `LDAP-App-Role-Audit`.
+> Gouvernance des accès type SailPoint : SoD, rôles alibi, comptes dormants, campagnes de recertification
+> priorisées par risque, révocations vérifiées dans l'annuaire, comparaison avec l'IGA midPoint. CMDB de lab
+> (applications et outils d'administration), revue des identités non humaines : 2 conformes sur 11, puis 7 sur 13.
 >
 > `PowerShell` `IAM Governance` `SoD` `Access Recertification` `Non-Human Identities` `midPoint` `CMDB` `Docker`
 
 ### 🔄 [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle)
 
-> Automatisation Joiner/Mover/Leaver sur Active Directory : création de compte avec accès de
-> base par département, mise à jour lors d'un changement de poste, désactivation complète à la
-> sortie — y compris la gestion du matériel perdu/retrouvé/non rendu. Ferme le cycle de vie que
-> `LDAP-App-Role-Audit` et `IAM-Access-Recertification` laissent ouvert : ces deux repos
-> détectent et décident quoi faire, celui-ci exécute réellement dans l'annuaire. V2 : chaque
-> événement se synchronise aussi vers Okta, testé contre un tenant réel.
+> Joiner/Mover/Leaver sur Active Directory, avec preuve de départ et micro-certification des mobilités.
+> Synchronisé vers Okta par une application de service OAuth 2.0 au rôle personnalisé : utilisateurs et groupes
+> des départements seulement, ni suppression ni réinitialisation (vérifié : 403).
 >
-> `PowerShell` `Active Directory` `Okta` `IAM Lifecycle` `Provisioning`
+> `PowerShell` `Active Directory` `Okta` `OAuth 2.0` `Least Privilege` `IAM Lifecycle` `Provisioning`
 
 ### ⏱️🔒 [IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM)
 
-> Trois volets PAM (Privileged Access Management) sur Active Directory : accès **juste-à-temps**
-> (appartenance à un groupe à privilège, durée et justification obligatoires, révocation
-> automatique à l'expiration), **coffre-fort de secrets** (stockage chiffré AES-256, retrait
-> tracé, rotation qui change réellement le mot de passe côté AD) et **bastion d'administration**
-> Apache Guacamole : connexion par Okta avec MFA, session RDP accordée juste à temps avec le mot
-> de passe injecté depuis le coffre, enregistrée, puis mot de passe changé ; un contrôle vérifie
-> qu'aucune connexion au contrôleur de domaine ne contourne le bastion, et le SIEM Wazuh lève une
-> alerte de niveau 12 dans les secondes qui suivent toute session RDP ouverte hors bastion. Le JIT
-> s'exécute avec son propre compte de service au moindre privilège : tout ajout à un groupe à privilège
-> fait par un autre compte déclenche l'alerte « privilège accordé hors JIT ».
+> PAM sur Active Directory : accès juste-à-temps révoqué automatiquement, coffre de secrets avec rotation réelle,
+> bastion Apache Guacamole (Okta + MFA, session enregistrée, mot de passe injecté depuis le coffre puis changé).
+> Wazuh alerte sur tout RDP hors bastion et tout privilège accordé hors JIT.
 >
 > `PowerShell` `Active Directory` `PAM` `Just-In-Time Access` `Secrets Vault` `Apache Guacamole` `Session Recording` `Wazuh`
 
 ### 🔍 [LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)
 
-> Script PowerShell d'audit d'accès applicatifs via LDAP : authentification + sélection des
-> applications par popups, recherche récursive application → rôles → membres, export CSV
-> (nom, description, nombre et identité des membres par rôle), plus un inventaire des comptes
-> en lecture seule. Testé de bout en bout contre un serveur LDAP réel avant publication.
+> Audit LDAP « qui a accès à quoi » (application → rôles → membres, export CSV), familles de rôles et convention
+> de nommage : la donnée source des autres repos. Validé sur un AD réel, tests Pester en CI.
 >
-> `PowerShell` `LDAP` `IAM` `Access Audit` `LDAPS`
+> `PowerShell` `LDAP` `IAM` `Access Audit` `LDAPS` `Pester`
 
 ### 🔐 [Kubernetes-Kind-HA-Lab](https://github.com/Anne-LaureS/Kubernetes-Kind-HA-Lab)
 
-> Cluster Kubernetes HA reproductible (KinD, 1 control-plane + 2 workers) avec SSO Okta devant les
-> services exposés : application OIDC dédiée (Authorization Code + PKCE, affectation par
-> utilisateur, Federation Broker Mode désactivé), oauth2-proxy et ingress-nginx, session de 3 h,
-> secret client en Secret Kubernetes. Autour : observabilité complète (Prometheus/Grafana/
-> Alertmanager via Helm, dashboards et alertes provisionnés par API et CI), SIEM Wazuh (managers
-> master + worker, indexer, TLS générés) et Elasticsearch/Metricbeat pour la santé du cluster.
-> Wazuh surveille le contrôleur de domaine du lab IAM par un agent Windows : des règles de
-> détection maison, testées automatiquement (Kerberos et NTLM), signalent tout accès RDP qui
-> contourne le bastion d'administration (MITRE T1021.001) ou privilège accordé hors JIT. Wazuh lit aussi
-> le journal système Okta, par une application de service OAuth 2.0 dédiée (`okta.logs.read` seulement,
-> clé en Secret Kubernetes) : 13 règles (jeton d'API créé, rôle d'administration accordé, MFA retiré,
-> secret client affiché, jeton de rafraîchissement réutilisé, utilisateur supprimé, force brute…), validées sur le journal réel.
+> Cluster Kubernetes HA (KinD, 1 control-plane + 2 workers) : SSO Okta (OIDC + PKCE, oauth2-proxy), observabilité
+> Prometheus/Grafana/Alertmanager et SIEM Wazuh. Détection maison testée : RDP hors bastion, privilège hors JIT,
+> et 13 règles sur le journal système Okta (jeton d'API créé, rôle accordé, MFA retiré, utilisateur supprimé…).
 >
-> `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Ingress NGINX` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `Okta System Log` `Detection Engineering` `Observability`
+> `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `Okta System Log` `Detection Engineering`
 
 ### 🪪 [Pipeline-DevSecOps](https://github.com/Anne-LaureS/Pipeline-DevSecOps)
 
