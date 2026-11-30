@@ -36,81 +36,81 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 
 ### 🧭 [IAM-Governance-Roadmap](https://github.com/Anne-LaureS/IAM-Governance-Roadmap)
 
-> Pilotage du programme IAM : roadmap en phases (Visibilité → Gouvernance → Automatisation → PAM →
-> Authentification → Pilotage continu), RACI et comité de pilotage, chaque phase reliée au repo qui la livre.
-> Un [dashboard Access Risk en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/) recalcule chaque KPI
-> depuis les sorties réelles des scripts, sans saisie manuelle : SoD, recertification, comptes à privilèges,
-> sessions du bastion, MFA par criticité, identités non humaines.
+> **Le pilotage du programme IAM, mesuré plutôt que déclaré.**
+> - Roadmap en 6 phases (Visibilité → Pilotage continu), RACI et comité, chaque phase reliée au repo qui la livre
+> - [Dashboard Access Risk en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/) : chaque KPI recalculé depuis les sorties réelles des scripts, sans saisie
+> - SoD, recertification, comptes à privilèges, sessions du bastion, MFA par criticité, identités non humaines, avec historique
+> - CI sous PowerShell 5.1 et 7 : le dashboard publié doit être reproduit à l'identique depuis les autres repos
 >
 > `IAM Governance` `Program Management` `RACI` `KPIs` `Dashboard` `Mermaid`
 
 ### 🔑 [Okta-SSO-Debug-Lab](https://github.com/Anne-LaureS/Okta-SSO-Debug-Lab)
 
-> Debug SSO OIDC et SAML de bout en bout contre un tenant Okta réel : collection Bruno qui isole chaque maillon,
-> flow `private_key_jwt` rejoué en CI. MFA exigé selon la criticité des applications, contrôlé contre les
-> politiques Okta ; Okta est aussi la porte d'entrée de midPoint, du bastion et de Wazuh.
-> Plus aucun jeton d'API super administrateur : une application de service OAuth 2.0 par usage (lecture,
-> SIEM, provisioning), aux droits minimaux, clé privée au coffre du PAM. Tests Pester en CI.
+> **Diagnostiquer et durcir la porte d'entrée, contre un vrai tenant Okta.**
+> - Debug OIDC et SAML maillon par maillon (collection Bruno), flow `private_key_jwt` rejoué chaque semaine en CI
+> - MFA exigé selon la criticité, contrôlé contre les politiques réelles : 4 applications sur 5 conformes, l'écart volontaire détecté
+> - Plus aucun jeton d'API super administrateur : 3 applications de service OAuth 2.0, une par usage, clé au coffre du PAM
+> - Moindre privilège vérifié appel par appel (403 hors périmètre) ; inventaire des identités non humaines : 0 jeton d'API
 >
 > `Okta` `OIDC` `OAuth 2.0` `SAML 2.0` `MFA` `JWT/JWKS` `Least Privilege` `Bruno CLI` `GitHub Actions` `Non-Human Identities`
 
 ### 🗝️ [AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab)
 
-> Pendant « legacy » d'Okta-SSO-Debug-Lab : le bind LDAP direct contre Active Directory, toujours répandu à côté
-> du SSO (VPN, Wi-Fi, applications internes). Traduit les codes d'erreur AD étendus (`52e`, `533`, `701`, `773`,
-> `775`…) en diagnostic lisible, avec un runbook de 8 pannes reproductibles à la demande sur un compte jetable
-> (désactivé, expiré, verrouillé, LDAPS absent…), testées contre un AD réel.
-> Tests Pester en CI sous Windows PowerShell 5.1 et PowerShell 7.
+> **L'authentification « legacy » : le bind LDAP direct sur Active Directory, à côté du SSO.**
+> - Traduit les codes AD étendus (`52e`, `533`, `701`, `773`, `775`…) en diagnostic et en remédiation
+> - Runbook de 8 pannes reproductibles à la demande sur un compte jetable, testées contre un AD réel
+> - Inspection de la vraie chaîne de certificats LDAPS au lieu d'un message générique
+> - Tests Pester en CI (5.1 et 7) ; l'analyse statique a fait retirer un mot de passe écrit en clair
 >
-> `PowerShell` `Active Directory` `LDAP` `Legacy Auth` `Pester`
+> `PowerShell` `Active Directory` `LDAP` `LDAPS` `Legacy Auth` `Pester`
 
 ### 🔁 [IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification)
 
-> Gouvernance des accès inspirée de SailPoint : SoD, rôles alibi, comptes dormants, campagnes de recertification
-> priorisées par risque, relances par courrier, révocations vérifiées dans l'annuaire, preuves d'audit.
-> Comparée à un IGA, midPoint, sur le même annuaire. CMDB de lab : 21 applications et 5 outils d'administration,
-> qui héritent de la criticité de ce qu'ils administrent. Revue des identités non humaines (comptes de service,
-> secrets du coffre, applications Okta) : 2 conformes sur 11, puis 7 sur 13 après remédiation.
+> **Fermer la boucle de la gouvernance : détecter, faire décider, révoquer, vérifier.**
+> - SoD, rôles alibi, comptes dormants ; campagne de 177 lignes priorisées par risque, 39 reviewers, relances par courrier
+> - Révocations vérifiées dans un nouvel audit de l'annuaire, preuves d'audit horodatées ; comparaison avec l'IGA midPoint
+> - CMDB de lab : 21 applications et 5 outils d'administration, qui héritent de la criticité de ce qu'ils administrent
+> - Identités non humaines (comptes de service, coffre, applications Okta) : **2 conformes sur 11 → 7 sur 13** après remédiation
 >
 > `PowerShell` `IAM Governance` `SoD` `Access Recertification` `Non-Human Identities` `midPoint` `CMDB` `Docker`
 
 ### 🔄 [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle)
 
-> Joiner/Mover/Leaver sur Active Directory à partir d'un export RH : accès de base par département, accès de
-> l'ancien poste retirés à la mobilité, départ avec preuve horodatée, micro-certification des mobilités.
-> Chaque évènement se synchronise vers Okta par une application de service OAuth 2.0 au rôle personnalisé :
-> utilisateurs et groupes des départements seulement. Suppression, réinitialisation du mot de passe ou du MFA
-> et accès hors périmètre refusés, vérifiés contre le tenant (403).
+> **Arrivées, mobilités et départs exécutés dans l'annuaire, et répercutés dans Okta.**
+> - Traitement d'un export RH : accès de base par département, accès de l'ancien poste retirés, départ avec preuve horodatée
+> - Micro-certification des mobilités et catalogue de provisioning par application
+> - Synchronisation Okta par une application de service OAuth 2.0 au **rôle personnalisé**, limitée aux groupes des départements
+> - Vérifié contre le tenant : cycle complet ✅, suppression, réinitialisation MFA et accès hors périmètre refusés (403)
 >
 > `PowerShell` `Active Directory` `Okta` `OAuth 2.0` `Least Privilege` `IAM Lifecycle` `Provisioning`
 
 ### ⏱️🔒 [IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM)
 
-> PAM sur Active Directory en trois volets : accès **juste-à-temps** (durée, justification, approbateur,
-> révocation automatique planifiée), **coffre de secrets** (AES-256, retrait motivé et tracé, rotation réelle
-> du mot de passe AD) et **bastion** Apache Guacamole (Okta + MFA, session RDP enregistrée, mot de passe injecté
-> depuis le coffre puis changé). Revue des comptes à privilèges ; Wazuh alerte sur tout RDP hors bastion et
-> tout privilège accordé hors JIT.
+> **Aucun privilège permanent, aucun secret partagé, aucune session d'administration sans trace.**
+> - Accès **juste-à-temps** : durée, justification, approbateur ; révocation planifiée toutes les 5 minutes
+> - **Coffre** AES-256 : retrait motivé et consigné, rotation qui change réellement le mot de passe dans l'AD
+> - **Bastion** Apache Guacamole : Okta + MFA, mot de passe injecté depuis le coffre puis changé, session enregistrée
+> - Wazuh alerte en quelques secondes sur tout RDP hors bastion et tout privilège accordé hors JIT (niveau 12)
 >
 > `PowerShell` `Active Directory` `PAM` `Just-In-Time Access` `Secrets Vault` `Apache Guacamole` `Session Recording` `Wazuh`
 
 ### 🔍 [LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)
 
-> Audit LDAP « qui a accès à quoi » : application → rôles → membres (groupes imbriqués compris), export CSV,
-> inventaire des comptes en lecture seule. Rattache chaque rôle à une famille (administration, approbation,
-> exécution financière…) et contrôle la convention de nommage. C'est la donnée source de la recertification,
-> du JML et du dashboard. Validé sur un AD réel ; tests Pester en CI, rapports identiques sous 5.1 et 7.
-> Popups de connexion ou mode non interactif, démo possible sur un LDAP public.
+> **Savoir qui a accès à quoi : la donnée source de tout le programme.**
+> - Audit LDAP application → rôles → membres, groupes imbriqués compris, export CSV et inventaire des comptes
+> - Chaque rôle rattaché à une famille (administration, approbation, exécution financière…) et contrôlé contre la convention de nommage
+> - Alimente la recertification, le JML et le dashboard ; validé sur un AD réel, démo sur un LDAP public
+> - Tests Pester en CI : ils ont révélé un tri différent entre PowerShell 5.1 et 7, corrigé (rapports identiques)
 >
 > `PowerShell` `LDAP` `IAM` `Access Audit` `LDAPS` `Pester`
 
 ### 🔐 [Kubernetes-Kind-HA-Lab](https://github.com/Anne-LaureS/Kubernetes-Kind-HA-Lab)
 
-> Cluster Kubernetes HA reproductible (KinD, 1 control-plane + 2 workers) : SSO Okta devant les services
-> (OIDC + PKCE, oauth2-proxy), observabilité Prometheus/Grafana/Alertmanager provisionnée par CI, SIEM Wazuh.
-> Wazuh surveille le contrôleur de domaine du lab IAM (RDP hors bastion, privilège hors JIT) et lit le journal
-> système Okta par une application de service dédiée : 13 règles (jeton d'API créé, rôle accordé, MFA retiré,
-> utilisateur supprimé…), testées et validées sur le journal réel.
+> **Un cluster qui tient la panne d'un nœud, et un SIEM qui voit ce qui contourne les contrôles d'accès.**
+> - KinD HA (1 control-plane + 2 workers), SSO Okta (OIDC + PKCE, oauth2-proxy), Prometheus/Grafana/Alertmanager par CI
+> - Wazuh sur le contrôleur de domaine du lab IAM : RDP hors bastion, privilège hors JIT (Kerberos et NTLM testés)
+> - Journal système Okta collecté par OAuth : 13 règles (jeton d'API créé, rôle accordé, MFA retiré, utilisateur supprimé…)
+> - Validé sur le journal réel ; 414 alertes rejetées par l'indexer repérées et corrigées, 47 cas de test automatisés
 >
 > `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `Okta System Log` `Detection Engineering`
 
