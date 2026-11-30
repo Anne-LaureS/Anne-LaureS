@@ -137,8 +137,8 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > détection maison, testées automatiquement (Kerberos et NTLM), signalent tout accès RDP qui
 > contourne le bastion d'administration (MITRE T1021.001) ou privilège accordé hors JIT. Wazuh lit aussi
 > le journal système Okta, par une application de service OAuth 2.0 dédiée (`okta.logs.read` seulement,
-> clé en Secret Kubernetes) : 12 règles (jeton d'API créé, rôle d'administration accordé, MFA retiré,
-> secret client affiché, jeton de rafraîchissement réutilisé, force brute…), validées sur le journal réel.
+> clé en Secret Kubernetes) : 13 règles (jeton d'API créé, rôle d'administration accordé, MFA retiré,
+> secret client affiché, jeton de rafraîchissement réutilisé, utilisateur supprimé, force brute…), validées sur le journal réel.
 >
 > `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Ingress NGINX` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `Okta System Log` `Detection Engineering` `Observability`
 
