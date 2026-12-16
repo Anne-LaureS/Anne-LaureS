@@ -39,7 +39,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > **Quelle identité traiter en premier, pourquoi, et comment réduire son risque.**
 > - [Démo en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/) : 92 identités fictives du lab, évaluées en croisant campagne, SoD, privilèges, mobilités et relevé AD
 > - Chaque score est **expliqué** : facteurs, points, fichier source et actions recommandées ; comptes d'une même personne rapprochés
-> - Cinq écrans (vue globale, classement, fiche, analyse, remédiation) : révocations en retard appliquées et compte orphelin neutralisé, les identités critiques passent de 4 à 0
+> - Cinq écrans (vue globale, classement, fiche, analyse, remédiation) : retirer, désactiver, déroger, passer en juste-à-temps : les identités critiques et élevées passent de 9 à 0, les accès de 171 à 93
 > - Moteur PowerShell testé sous 5.1 et 7, résultats reproduits en CI ; [cahier de conception](https://github.com/Anne-LaureS/IAM-Governance-Roadmap/blob/main/accessrisk/CONCEPTION.md)
 >
 > `Identity Risk` `Risk Scoring` `SoD` `IGA` `PowerShell` `JavaScript` `Dashboard`
