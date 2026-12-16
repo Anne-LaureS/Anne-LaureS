@@ -39,7 +39,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > **Quelle identité traiter en premier, pourquoi, et comment réduire son risque.**
 > - [Démo en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/) : 92 identités fictives du lab, évaluées en croisant campagne, SoD, privilèges, mobilités et relevé AD
 > - Chaque score est **expliqué** : facteurs, points, fichier source et actions recommandées ; comptes d'une même personne rapprochés
-> - Cinq écrans (vue globale, classement, fiche, analyse, remédiation) : après application des révocations en retard, les identités critiques passent de 4 à 0
+> - Cinq écrans (vue globale, classement, fiche, analyse, remédiation) : révocations en retard appliquées et compte orphelin neutralisé, les identités critiques passent de 4 à 0
 > - Moteur PowerShell testé sous 5.1 et 7, résultats reproduits en CI ; [cahier de conception](https://github.com/Anne-LaureS/IAM-Governance-Roadmap/blob/main/accessrisk/CONCEPTION.md)
 >
 > `Identity Risk` `Risk Scoring` `SoD` `IGA` `PowerShell` `JavaScript` `Dashboard`
@@ -47,7 +47,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 ### 🧭 [IAM-Governance-Roadmap](https://github.com/Anne-LaureS/IAM-Governance-Roadmap)
 
 > **Le pilotage du programme IAM, mesuré plutôt que déclaré.**
-> - Roadmap en 6 phases (Visibilité → Pilotage continu), RACI et comité, chaque phase reliée au repo qui la livre
+> - Roadmap en 6 phases (Visibilité → Pilotage continu), RACI et comité, pilotage par le risque (délai et décideur par niveau), chaque phase reliée à son repo
 > - [Dashboard des KPI du programme en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html) : chaque KPI recalculé depuis les sorties réelles des scripts, sans saisie
 > - SoD, recertification, comptes à privilèges, sessions du bastion, MFA par criticité, identités non humaines, avec historique
 > - CI sous PowerShell 5.1 et 7 : le dashboard publié doit être reproduit à l'identique depuis les autres repos
