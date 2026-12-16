@@ -48,7 +48,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 
 > **Le pilotage du programme IAM, mesuré plutôt que déclaré.**
 > - Roadmap en 6 phases (Visibilité → Pilotage continu), RACI et comité, chaque phase reliée au repo qui la livre
-> - [Dashboard des KPI du programme en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/) : chaque KPI recalculé depuis les sorties réelles des scripts, sans saisie
+> - [Dashboard des KPI du programme en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html) : chaque KPI recalculé depuis les sorties réelles des scripts, sans saisie
 > - SoD, recertification, comptes à privilèges, sessions du bastion, MFA par criticité, identités non humaines, avec historique
 > - CI sous PowerShell 5.1 et 7 : le dashboard publié doit être reproduit à l'identique depuis les autres repos
 >
