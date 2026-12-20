@@ -39,7 +39,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > **Quelle identité traiter en premier, pourquoi, et comment réduire son risque.**
 > - [Démo en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/) : 92 identités du lab expérimental, évaluées en croisant campagne, SoD, privilèges, mobilités et relevé AD
 > - Chaque score est **expliqué** : facteurs, points, fichier source et actions recommandées ; comptes d'une même personne rapprochés
-> - Cinq écrans (vue globale, classement, fiche, analyse, remédiation) : retirer, désactiver, déroger, passer en juste-à-temps : les identités critiques et élevées passent de 9 à 0, les accès de 171 à 93
+> - Cinq écrans (vue globale, classement, fiche, analyse, remédiation) : retirer, désactiver, déroger, passer en juste-à-temps : les identités critiques et élevées passent de 9 à 0, les accès de 171 à 87
 > - Moteur PowerShell testé sous 5.1 et 7, résultats reproduits en CI ; [cahier de conception](https://github.com/Anne-LaureS/IAM-Governance-Roadmap/blob/main/accessrisk/CONCEPTION.md)
 >
 > `Identity Risk` `Risk Scoring` `SoD` `IGA` `PowerShell` `JavaScript` `Dashboard`
@@ -77,7 +77,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 ### 🔁 [IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification)
 
 > **Fermer la boucle de la gouvernance : détecter, faire décider, révoquer, vérifier.**
-> - SoD, rôles alibi, comptes dormants ; campagne de 177 lignes priorisées par risque, 39 reviewers, relances par courrier
+> - SoD, rôles alibi, comptes dormants ; deux campagnes (177 puis 173 lignes) priorisées par risque, 39 reviewers, relances par courrier ; campagne 2 close et scellée, critiques de 4 à 0 sur AccessRisk
 > - Révocations vérifiées dans un nouvel audit de l'annuaire, preuves d'audit horodatées ; comparaison avec l'IGA midPoint
 > - CMDB de lab : 21 applications et 5 outils d'administration, qui héritent de la criticité de ce qu'ils administrent
 > - Identités non humaines (comptes de service, coffre, applications Okta) : **2 conformes sur 11 → 7 sur 13** après remédiation
