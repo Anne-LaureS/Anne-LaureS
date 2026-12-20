@@ -79,7 +79,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 > **Fermer la boucle de la gouvernance : détecter, faire décider, révoquer, vérifier.**
 > - SoD, rôles alibi, comptes dormants ; deux campagnes (177 puis 173 lignes) priorisées par risque, 39 reviewers, relances par courrier ; campagne 2 close et scellée, critiques de 4 à 0 sur AccessRisk
 > - Révocations vérifiées dans un nouvel audit de l'annuaire, preuves d'audit horodatées ; comparaison avec l'IGA midPoint
-> - CMDB de lab : 21 applications et 5 outils d'administration, qui héritent de la criticité de ce qu'ils administrent
+> - CMDB de lab : 22 applications et 5 outils d'administration, qui héritent de la criticité de ce qu'ils administrent
 > - Identités non humaines (comptes de service, coffre, applications Okta) : **2 conformes sur 11 → 7 sur 13** après remédiation
 >
 > `PowerShell` `IAM Governance` `SoD` `Access Recertification` `Non-Human Identities` `midPoint` `CMDB` `Docker`
