@@ -14,29 +14,29 @@
 
 ```yaml
 Operator : "Anne-LaureS"
-Status: "En formation — Expertise Cybersécurité & Cloud Computing, 5ème année"
+Status: "En formation : Expertise Cybersécurité & Cloud Computing, 5ème année"
 Experience: "5 ans en Cybersécurité, dont 2 ans dédiés à l'IAM"
 Career_Path:
 - Cheffe de projet Sécurité & Conformité
 - Assistante RSSI
-- Administratrice SecOps — spécialité macOS
-- Attachée Sécurité Informatique — spécialiste IAM (poste actuel)
+- Administratrice SecOps : spécialité macOS
+- Attachée Sécurité Informatique : spécialiste IAM (poste actuel)
 Focus_Areas:
 - IAM : gouvernance des accès (recertification, SoD, JML, IGA midPoint, identités non humaines, risque par identité) · PAM (JIT, vault, bastion) · Fédération & SSO (Okta, OIDC, SAML, MFA, AD) · Détection (Wazuh : annuaire et journal Okta)
 - Cloud Security (AWS · Azure)
 - Compliance & Security Project Management
 - SecOps
 - Infrastructure as Code (Terraform, Ansible, Kubernetes, Jenkins)
-Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
+Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 ```
 
 ---
 
 ## 🛠️ Featured Security Projects
 
-### 🛡️ [AccessRisk — Identity Risk Intelligence](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)
+### 🛡️ [AccessRisk : Identity Risk Intelligence](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)
 
-> **Quelle identité traiter en premier, pourquoi, et comment réduire son risque.**
+> **Quelle identité traiter en premier, pourquoi et comment réduire son risque.**
 > - [Démo en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/) : 92 identités du lab expérimental, évaluées en croisant campagne, SoD, privilèges, mobilités et relevé AD
 > - Chaque score est **expliqué** : facteurs, points, fichier source et actions recommandées ; comptes d'une même personne rapprochés
 > - Cinq écrans (vue globale, classement, fiche, analyse, remédiation) : retirer, désactiver, déroger, passer en juste-à-temps : les identités critiques et élevées passent de 9 à 0, les accès de 171 à 87
@@ -86,7 +86,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 
 ### 🔄 [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle)
 
-> **Arrivées, mobilités et départs exécutés dans l'annuaire, et répercutés dans Okta.**
+> **Arrivées, mobilités et départs exécutés dans l'annuaire et répercutés dans Okta.**
 > - Traitement d'un export RH : accès de base par département, accès de l'ancien poste retirés, départ avec preuve horodatée
 > - Micro-certification des mobilités et catalogue de provisioning par application
 > - Synchronisation Okta par une application de service OAuth 2.0 au **rôle personnalisé**, limitée aux groupes des départements
@@ -116,7 +116,7 @@ Open_To: "Opportunités Cybersécurité — GRC, SecOps, IAM, Cloud Security"
 
 ### 🔐 [Kubernetes-Kind-HA-Lab](https://github.com/Anne-LaureS/Kubernetes-Kind-HA-Lab)
 
-> **Un cluster qui tient la panne d'un nœud, et un SIEM qui voit ce qui contourne les contrôles d'accès.**
+> **Un cluster qui tient la panne d'un nœud et un SIEM qui voit ce qui contourne les contrôles d'accès.**
 > - KinD HA (1 control-plane + 2 workers), SSO Okta (OIDC + PKCE, oauth2-proxy), Prometheus/Grafana/Alertmanager par CI
 > - Wazuh sur le contrôleur de domaine du lab IAM : RDP hors bastion, privilège hors JIT (Kerberos et NTLM testés)
 > - Journal système Okta collecté par OAuth : 13 règles (jeton d'API créé, rôle accordé, MFA retiré, utilisateur supprimé…)
