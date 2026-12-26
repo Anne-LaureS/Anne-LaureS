@@ -121,8 +121,10 @@ Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 > - Wazuh sur le contrôleur de domaine du lab IAM : RDP hors bastion, privilège hors JIT (Kerberos et NTLM testés)
 > - Journal système Okta collecté par OAuth : 13 règles (jeton d'API créé, rôle accordé, MFA retiré, utilisateur supprimé…)
 > - Validé sur le journal réel ; 414 alertes rejetées par l'indexer repérées et corrigées, 47 cas de test automatisés
+> - Lab purple team : WAF ModSecurity/OWASP CRS devant Juice Shop, Zero Trust Okta, segmentation
+>   pfSense (DMZ, proxy Squid filtré), détection Suricata JA3/JA4, alertes remontées au SIEM
 >
-> `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `Okta System Log` `Detection Engineering`
+> `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `WAF` `pfSense/Suricata` `Zero Trust`
 
 ### 🪪 [Pipeline-DevSecOps](https://github.com/Anne-LaureS/Pipeline-DevSecOps)
 
