@@ -22,10 +22,11 @@ Career_Path:
 - Administratrice SecOps : spécialité macOS
 - Attachée Sécurité Informatique : spécialiste IAM (poste actuel)
 Focus_Areas:
-- IAM : gouvernance des accès (recertification, SoD, JML, IGA midPoint, identités non humaines, risque par identité) · PAM (JIT, vault, bastion) · Fédération & SSO (Okta, OIDC, SAML, MFA, AD) · Détection (Wazuh : annuaire et journal Okta)
+- IAM : gouvernance des accès et des identités (recertification, SoD, JML, IGA midPoint, identités non humaines, risque par identité)
+- IAM : PAM (JIT, vault, bastion) · Fédération & SSO (Okta, OIDC, SAML, MFA, AD)
+- Détection & SecOps : SIEM Wazuh, réseau (pfSense/Suricata, JA3/JA4), WAF (ModSecurity/OWASP CRS), Zero Trust Okta
 - Cloud Security (AWS · Azure)
 - Compliance & Security Project Management
-- SecOps
 - Infrastructure as Code (Terraform, Ansible, Kubernetes, Jenkins)
 Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 ```
