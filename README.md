@@ -125,6 +125,7 @@ Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-B8860B?style=for-the-badge&logo=javascript&logoColor=white)
 
 #### ☁️ Cloud & Infrastructure
 
@@ -136,6 +137,10 @@ Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 ![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=for-the-badge&logo=ansible&logoColor=white)
 ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
 ![GitHub Actions](<https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white>)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)
+![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=for-the-badge&logo=trivy&logoColor=white)
+![Gitleaks](https://img.shields.io/badge/Gitleaks-Secret%20Scan-E8710A?style=for-the-badge)
 
 #### 🔐 IAM & Security
 
@@ -149,6 +154,11 @@ Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 ![OIDC](https://img.shields.io/badge/OIDC-Federation-0d1117?style=for-the-badge)
 ![OPA](<https://img.shields.io/badge/OPA%20%2F%20Rego-Policy%20as%20Code-7D9199?style=for-the-badge&logo=openpolicyagent&logoColor=white>)
 ![LDAPS](<https://img.shields.io/badge/LDAPS-Encrypted%20Bind-0d1117?style=for-the-badge>)
+![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-C8102E?style=for-the-badge)
+![Threat Intelligence](https://img.shields.io/badge/Threat%20Intelligence-CTI-00875A?style=for-the-badge)
+![Suricata](https://img.shields.io/badge/Suricata-IDS-EF3B2D?style=for-the-badge)
+![pfSense](https://img.shields.io/badge/pfSense-212121?style=for-the-badge&logo=pfsense&logoColor=white)
+![ModSecurity](https://img.shields.io/badge/ModSecurity-WAF-0d1117?style=for-the-badge)
 
 #### 🎯 Offensive Security
 
@@ -156,6 +166,7 @@ Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 ![Metasploit](https://img.shields.io/badge/Metasploit-2596CD?style=for-the-badge&logo=metasploit&logoColor=white)
 ![Nmap](https://img.shields.io/badge/Nmap-0d1117?style=for-the-badge)
 ![PTES](https://img.shields.io/badge/PTES-0d1117?style=for-the-badge)
+![Ghidra](https://img.shields.io/badge/Ghidra-7A1F1F?style=for-the-badge)
 
 ---
 
