@@ -22,9 +22,10 @@ Career_Path:
 - Administratrice SecOps : spécialité macOS
 - Attachée Sécurité Informatique : spécialiste IAM (poste actuel)
 Focus_Areas:
-- IAM : gouvernance des accès et des identités (recertification, SoD, JML, IGA midPoint, identités non humaines, risque par identité)
+- IAM : gouvernance des accès et des identités (recertification, SoD, JML)
+- IAM : IGA midPoint, identités non humaines, risque par identité
 - IAM : PAM (JIT, vault, bastion) · Fédération & SSO (Okta, OIDC, SAML, MFA, AD)
-- Détection & SecOps : SIEM Wazuh, réseau (pfSense/Suricata, JA3/JA4), WAF (ModSecurity/OWASP CRS), Zero Trust Okta
+- Détection & SecOps : SIEM Wazuh, Threat Intelligence, ITDR, pfSense/Suricata, WAF, Zero Trust Okta
 - Cloud Security (AWS · Azure)
 - Compliance & Security Project Management
 - Infrastructure as Code (Terraform, Ansible, Kubernetes, Jenkins)
@@ -42,9 +43,18 @@ Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 > - Chaque score est **expliqué** : facteurs, points, fichier source et actions recommandées ; comptes d'une même personne rapprochés
 > - Cinq écrans (vue globale, classement, fiche, analyse, remédiation) : retirer, désactiver, déroger, passer en juste-à-temps : les identités critiques et élevées passent de 9 à 0, les accès de 171 à 87
 > - Moteur PowerShell testé sous 5.1 et 7, résultats reproduits en CI ; [cahier de conception](https://github.com/Anne-LaureS/IAM-Governance-Roadmap/blob/main/accessrisk/CONCEPTION.md)
-> - Rattaché au programme [IAM-Governance-Roadmap](https://github.com/Anne-LaureS/IAM-Governance-Roadmap) : 6 phases, RACI et [dashboard des KPI en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html)
 >
 > `Identity Risk` `Risk Scoring` `SoD` `IGA` `PowerShell` `JavaScript` `Dashboard`
+
+### 🧭 [IAM-Governance-Roadmap](https://github.com/Anne-LaureS/IAM-Governance-Roadmap)
+
+> **Le pilotage du programme IAM, mesuré plutôt que déclaré.**
+> - Roadmap en 6 phases (Visibilité → Pilotage continu), RACI et comité, pilotage par le risque (délai et décideur par niveau), chaque phase reliée à son repo
+> - [Dashboard des KPI du programme en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html) : chaque KPI recalculé depuis les sorties réelles des scripts, sans saisie
+> - SoD, recertification, comptes à privilèges, sessions du bastion, MFA par criticité, identités non humaines, avec historique
+> - CI sous PowerShell 5.1 et 7 : le dashboard publié doit être reproduit à l'identique depuis les autres repos
+>
+> `IAM Governance` `Program Management` `RACI` `KPIs` `Dashboard` `Mermaid`
 
 ### 🔭 [CTI Board](https://anne-laures.github.io/Identity-Threat-Intelligence-Lab/)
 
