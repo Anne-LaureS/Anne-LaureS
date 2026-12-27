@@ -42,38 +42,19 @@ Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 > - Chaque score est **expliqué** : facteurs, points, fichier source et actions recommandées ; comptes d'une même personne rapprochés
 > - Cinq écrans (vue globale, classement, fiche, analyse, remédiation) : retirer, désactiver, déroger, passer en juste-à-temps : les identités critiques et élevées passent de 9 à 0, les accès de 171 à 87
 > - Moteur PowerShell testé sous 5.1 et 7, résultats reproduits en CI ; [cahier de conception](https://github.com/Anne-LaureS/IAM-Governance-Roadmap/blob/main/accessrisk/CONCEPTION.md)
+> - Rattaché au programme [IAM-Governance-Roadmap](https://github.com/Anne-LaureS/IAM-Governance-Roadmap) : 6 phases, RACI et [dashboard des KPI en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html)
 >
 > `Identity Risk` `Risk Scoring` `SoD` `IGA` `PowerShell` `JavaScript` `Dashboard`
 
-### 🧭 [IAM-Governance-Roadmap](https://github.com/Anne-LaureS/IAM-Governance-Roadmap)
+### 🔭 [CTI Board](https://anne-laures.github.io/Identity-Threat-Intelligence-Lab/)
 
-> **Le pilotage du programme IAM, mesuré plutôt que déclaré.**
-> - Roadmap en 6 phases (Visibilité → Pilotage continu), RACI et comité, pilotage par le risque (délai et décideur par niveau), chaque phase reliée à son repo
-> - [Dashboard des KPI du programme en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html) : chaque KPI recalculé depuis les sorties réelles des scripts, sans saisie
-> - SoD, recertification, comptes à privilèges, sessions du bastion, MFA par criticité, identités non humaines, avec historique
-> - CI sous PowerShell 5.1 et 7 : le dashboard publié doit être reproduit à l'identique depuis les autres repos
+> **Quelle alerte traiter en premier, selon le compte visé.**
+> - [Démo en ligne](https://anne-laures.github.io/Identity-Threat-Intelligence-Lab/) : alertes du lab reconstituées à partir de détections documentées
+> - Score expliqué point par point : niveau de la règle Wazuh, privilèges et risque de l'identité
+> - Renseignement sur la menace (AbuseIPDB, AlienVault OTX), Diamond Model, Cyber Kill Chain
+> - [Code et mode opératoire](https://github.com/Anne-LaureS/Identity-Threat-Intelligence-Lab)
 >
-> `IAM Governance` `Program Management` `RACI` `KPIs` `Dashboard` `Mermaid`
-
-### 🔑 [Okta-SSO-Debug-Lab](https://github.com/Anne-LaureS/Okta-SSO-Debug-Lab)
-
-> **Diagnostiquer et durcir la porte d'entrée, contre un vrai tenant Okta.**
-> - Debug OIDC et SAML maillon par maillon (collection Bruno), flow `private_key_jwt` rejoué chaque semaine en CI
-> - MFA exigé selon la criticité, contrôlé contre les politiques réelles : 4 applications sur 5 conformes, l'écart volontaire détecté
-> - Plus aucun jeton d'API super administrateur : 3 applications de service OAuth 2.0, une par usage, clé au coffre du PAM
-> - Moindre privilège vérifié appel par appel (403 hors périmètre) ; inventaire des identités non humaines : 0 jeton d'API
->
-> `Okta` `OIDC` `OAuth 2.0` `SAML 2.0` `MFA` `JWT/JWKS` `Least Privilege` `Bruno CLI` `GitHub Actions` `Non-Human Identities`
-
-### 🗝️ [AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab)
-
-> **L'authentification « legacy » : le bind LDAP direct sur Active Directory, à côté du SSO.**
-> - Traduit les codes AD étendus (`52e`, `533`, `701`, `773`, `775`…) en diagnostic et en remédiation
-> - Runbook de 8 pannes reproductibles à la demande sur un compte jetable, testées contre un AD réel
-> - Inspection de la vraie chaîne de certificats LDAPS au lieu d'un message générique
-> - Tests Pester en CI (5.1 et 7) ; l'analyse statique a fait retirer un mot de passe écrit en clair
->
-> `PowerShell` `Active Directory` `LDAP` `LDAPS` `Legacy Auth` `Pester`
+> `Threat Intelligence` `ITDR` `MITRE ATT&CK` `Wazuh` `Python`
 
 ### 🔁 [IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification)
 
@@ -85,16 +66,6 @@ Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 >
 > `PowerShell` `IAM Governance` `SoD` `Access Recertification` `Non-Human Identities` `midPoint` `CMDB` `Docker`
 
-### 🔄 [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle)
-
-> **Arrivées, mobilités et départs exécutés dans l'annuaire et répercutés dans Okta.**
-> - Traitement d'un export RH : accès de base par département, accès de l'ancien poste retirés, départ avec preuve horodatée
-> - Micro-certification des mobilités et catalogue de provisioning par application
-> - Synchronisation Okta par une application de service OAuth 2.0 au **rôle personnalisé**, limitée aux groupes des départements
-> - Vérifié contre le tenant : cycle complet ✅, suppression, réinitialisation MFA et accès hors périmètre refusés (403)
->
-> `PowerShell` `Active Directory` `Okta` `OAuth 2.0` `Least Privilege` `IAM Lifecycle` `Provisioning`
-
 ### ⏱️🔒 [IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM)
 
 > **Aucun privilège permanent, aucun secret partagé, aucune session d'administration sans trace.**
@@ -105,15 +76,15 @@ Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 >
 > `PowerShell` `Active Directory` `PAM` `Just-In-Time Access` `Secrets Vault` `Apache Guacamole` `Session Recording` `Wazuh`
 
-### 🔍 [LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)
+### 🔑 [Okta-SSO-Debug-Lab](https://github.com/Anne-LaureS/Okta-SSO-Debug-Lab)
 
-> **Savoir qui a accès à quoi : la donnée source de tout le programme.**
-> - Audit LDAP application → rôles → membres, groupes imbriqués compris, export CSV et inventaire des comptes
-> - Chaque rôle rattaché à une famille (administration, approbation, exécution financière…) et contrôlé contre la convention de nommage
-> - Alimente la recertification, le JML et le dashboard ; validé sur un AD réel, démo sur un LDAP public
-> - Tests Pester en CI : ils ont révélé un tri différent entre PowerShell 5.1 et 7, corrigé (rapports identiques)
+> **Diagnostiquer et durcir la porte d'entrée, contre un vrai tenant Okta.**
+> - Debug OIDC et SAML maillon par maillon (collection Bruno), flow `private_key_jwt` rejoué chaque semaine en CI
+> - MFA exigé selon la criticité, contrôlé contre les politiques réelles : 4 applications sur 5 conformes, l'écart volontaire détecté
+> - Plus aucun jeton d'API super administrateur : 3 applications de service OAuth 2.0, une par usage, clé au coffre du PAM
+> - Moindre privilège vérifié appel par appel (403 hors périmètre) ; inventaire des identités non humaines : 0 jeton d'API
 >
-> `PowerShell` `LDAP` `IAM` `Access Audit` `LDAPS` `Pester`
+> `Okta` `OIDC` `OAuth 2.0` `SAML 2.0` `MFA` `JWT/JWKS` `Least Privilege` `Bruno CLI` `GitHub Actions` `Non-Human Identities`
 
 ### 🔐 [Kubernetes-Kind-HA-Lab](https://github.com/Anne-LaureS/Kubernetes-Kind-HA-Lab)
 
@@ -127,24 +98,13 @@ Open_To: "Opportunités Cybersécurité : GRC, SecOps, IAM, Cloud Security"
 >
 > `Kubernetes HA` `Okta SSO` `OIDC` `PKCE` `oauth2-proxy` `Helm` `Prometheus/Grafana` `Wazuh SIEM` `WAF` `pfSense/Suricata` `Zero Trust`
 
-### 🪪 [Pipeline-DevSecOps](https://github.com/Anne-LaureS/Pipeline-DevSecOps)
+### 🗂️ Autres projets identité
 
-> Fédération OIDC GitHub ↔ AWS sans secret permanent : deux rôles IAM aux trust policies distinctes
-> (`sub` immuable en `StringEquals`, moindre privilège EC2), 4 règles EC2 qui refusent l'inconnu et
-> 14 règles Rego sur trust policies et permissions, 93 tests. Faute de compte AWS, la décision d'AWS
-> est **simulée** sur 10 jetons puis **recoupée par OpenBao avec de vrais jetons GitHub** en CI : ce
-> test a révélé que le `sub` réel portait des identifiants numériques absents de la trust policy,
-> corrigé et verrouillé par une vérification d'intention.
->
-> `OIDC Federation` `IAM Trust Policy` `Least Privilege` `Policy as Code` `OpenBao` `Conftest/OPA` `Terraform`
-
-### 🎯 [SOC-Lab-Vulnerability-Assessment](https://github.com/Anne-LaureS/SOC-Lab-Vulnerability-Assessment)
-
-> Rapport de test d'intrusion complet (méthodologie PTES + OWASP) contre un lab Metasploitable3 :
-> 11 vulnérabilités critiques (EternalBlue, BlueKeep, GhostCat, injection SQL, XSS...), chaîne
-> d'exploitation de bout en bout jusqu'à l'accès SYSTEM/root, remédiations vérifiées.
->
-> `PTES` `Metasploit` `Kali Linux` `CVE` `Pentest`
+| Projet | Ce qu'il apporte |
+|---|---|
+| [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle) | Arrivées, mobilités et départs dans Active Directory, répercutés dans Okta |
+| [AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab) | Diagnostic du bind LDAP : codes d'erreur AD traduits en remédiation |
+| [LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit) | Audit application, rôles et membres : la donnée source du programme |
 
 ---
 
